@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الدروس - منصة المتفوقين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h2>المتفوقين</h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="teacher_dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="teacher_lessons.html">
+                        <i class="fa-solid fa-book-medical"></i>
+                        <span>إدارة الدروس</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_assignments.html">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>متابعة وتصحيح الواجبات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_exams.html">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                        <span>إعداد الامتحانات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_discussions.html">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                        <span>إدارة المناقشات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_research.html">
+                        <i class="fa-solid fa-microscope"></i>
+                        <span>تقييم الأبحاث</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_students.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span>التواصل مع الطلاب</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="ابحث عن طالب، درس، أو بحث...">
+                </div>
+                <div class="user-profile">
+                    <div class="theme-toggle" onclick="toggleTheme()" style="cursor: pointer; font-size: 20px; color: var(--text-secondary); transition: 0.3s;" onmouseover="this.style.color='var(--gold-accent)'" onmouseout="this.style.color='var(--text-secondary)'">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </div>
+                    <div class="notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">5</span>
+                    </div>
+                    <div class="profile-info">
+                        <img src="https://ui-avatars.com/api/?name=أستاذ+خبير&background=10b981&color=fff" alt="Teacher Avatar" class="avatar">
+                        <div class="user-details">
+                            <h4>أستاذ / خبير</h4>
+                            <p>مدرس رياضيات</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="welcome-banner" style="background: linear-gradient(135deg, rgba(79, 70, 229, 0.8), rgba(67, 56, 202, 0.9)); margin-bottom: 30px;">
+                    <div class="banner-text">
+                        <h1>إدارة الدروس والمناهج</h1>
+                        <p>قم برفع فيديوهات شرح جديدة ومواد علمية للطلاب بكل سهولة.</p>
+                    </div>
+                    <div class="banner-image">
+                        <i class="fa-solid fa-book-medical"></i>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary-light);"></i> إضافة درس جديد</h3>
+                        </div>
+                        <div class="item-card" style="padding: 30px;">
+                            <form style="display: grid; gap: 20px;">
+                                <div>
+                                    <label style="display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px;">عنوان الدرس</label>
+                                    <input type="text" placeholder="مثال: مقدمة في المعادلات التفاضلية" style="width: 100%; padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-dark); color: var(--text-primary); outline: none;">
+                                </div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                    <div>
+                                        <label style="display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px;">الصف الدراسي</label>
+                                        <select style="width: 100%; padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-dark); color: var(--text-primary); outline: none;">
+                                            <option>الصف الأول الثانوي</option>
+                                            <option>الصف الثاني الثانوي</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style="display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px;">الوحدة</label>
+                                        <select style="width: 100%; padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-dark); color: var(--text-primary); outline: none;">
+                                            <option>الوحدة الأولى</option>
+                                            <option>الوحدة الثانية</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px;">رفع الفيديو / الملفات</label>
+                                    <div style="border: 2px dashed var(--border-color); padding: 30px; text-align: center; border-radius: 8px; cursor: pointer;">
+                                        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 32px; color: var(--primary-light); margin-bottom: 10px;"></i>
+                                        <p style="color: var(--text-secondary); font-size: 14px;">اسحب وأفلت الملفات هنا أو اضغط للاختيار</p>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn action-btn" style="width: fit-content;">نشر الدرس</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="section-container" style="margin-top: 30px;">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-list-check" style="color: var(--secondary-color);"></i> الدروس المنشورة مؤخراً</h3>
+                        </div>
+                        <div class="cards-grid">
+                            <!-- Lesson Item -->
+                            <div class="item-card" style="display: flex; gap: 20px; align-items: center;">
+                                <div class="card-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--secondary-color); width: 60px; height: 60px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-video" style="font-size: 24px;"></i>
+                                </div>
+                                <div style="flex-grow: 1;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                        <h4>تطبيقات التكامل</h4>
+                                        <div style="display: flex; gap: 10px;">
+                                            <button style="background: none; border: none; color: var(--text-secondary); cursor: pointer;"><i class="fa-solid fa-pen"></i></button>
+                                            <button style="background: none; border: none; color: var(--danger); cursor: pointer;"><i class="fa-solid fa-trash"></i></button>
+                                        </div>
+                                    </div>
+                                    <p style="color: var(--text-secondary); font-size: 12px; margin-bottom: 5px;">الصف الثاني الثانوي - الوحدة الأولى</p>
+                                    <div style="display: flex; gap: 15px; font-size: 12px; color: var(--primary-light);">
+                                        <span><i class="fa-solid fa-eye"></i> 45 مشاهدة</span>
+                                        <span><i class="fa-solid fa-clock"></i> تم النشر: أمس</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script src="theme.js"></script>
+</body>
+</html>
+

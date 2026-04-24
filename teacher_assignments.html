@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متابعة وتصحيح الواجبات - منصة المتفوقين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h2>المتفوقين</h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="teacher_dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_lessons.html">
+                        <i class="fa-solid fa-book-medical"></i>
+                        <span>إدارة الدروس</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="teacher_assignments.html">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>متابعة وتصحيح الواجبات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_exams.html">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                        <span>إعداد الامتحانات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_discussions.html">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                        <span>إدارة المناقشات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_research.html">
+                        <i class="fa-solid fa-microscope"></i>
+                        <span>تقييم الأبحاث</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_students.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span>التواصل مع الطلاب</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="ابحث عن طالب، درس، أو بحث...">
+                </div>
+                <div class="user-profile">
+                    <div class="theme-toggle" onclick="toggleTheme()" style="cursor: pointer; font-size: 20px; color: var(--text-secondary); transition: 0.3s;" onmouseover="this.style.color='var(--gold-accent)'" onmouseout="this.style.color='var(--text-secondary)'">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </div>
+                    <div class="notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">5</span>
+                    </div>
+                    <div class="profile-info">
+                        <img src="https://ui-avatars.com/api/?name=أستاذ+خبير&background=10b981&color=fff" alt="Teacher Avatar" class="avatar">
+                        <div class="user-details">
+                            <h4>أستاذ / خبير</h4>
+                            <p>مدرس رياضيات</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="welcome-banner" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.8), rgba(217, 119, 6, 0.9)); margin-bottom: 30px;">
+                    <div class="banner-text">
+                        <h1>متابعة وتصحيح الواجبات</h1>
+                        <p>راجع تسليمات الطلاب للواجبات وقم بتقديم التقييم والملاحظات لهم.</p>
+                    </div>
+                    <div class="banner-image">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-pen-to-square" style="color: var(--danger);"></i> واجبات بانتظار التصحيح</h3>
+                            <a href="#">عرض السجل الكامل</a>
+                        </div>
+                        <div class="cards-grid">
+                            <!-- Assignment Correction Card -->
+                            <div class="item-card" style="border-left: 3px solid var(--danger);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <h4>واجب تفاضل وتكامل (الوحدة 2)</h4>
+                                    <span class="badge-tag badge-danger">15 تسليم جديد</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px; color: var(--text-secondary); font-size: 13px;">
+                                    <span><i class="fa-solid fa-users"></i> المسلمون: 15/30</span>
+                                    <span><i class="fa-regular fa-clock"></i> آخر موعد: أمس</span>
+                                </div>
+                                <button class="btn-small accent" style="width: 100%;">البدء بالتصحيح</button>
+                            </div>
+
+                            <!-- Assignment Correction Card 2 -->
+                            <div class="item-card" style="border-left: 3px solid var(--gold-accent);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <h4>تطبيقات هندسية</h4>
+                                    <span class="badge-tag" style="background: rgba(245, 158, 11, 0.1); color: var(--gold-accent);">5 تسليمات متأخرة</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px; color: var(--text-secondary); font-size: 13px;">
+                                    <span><i class="fa-solid fa-users"></i> المسلمون: 28/30</span>
+                                    <span><i class="fa-regular fa-clock"></i> تم الانتهاء</span>
+                                </div>
+                                <button class="btn-small primary" style="width: 100%;">مراجعة التسليمات</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-container" style="margin-top: 30px;">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary-light);"></i> إضافة واجب جديد</h3>
+                        </div>
+                        <div class="item-card" style="padding: 20px;">
+                            <form style="display: grid; gap: 15px;">
+                                <div>
+                                    <input type="text" placeholder="عنوان الواجب..." style="width: 100%; padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-dark); color: var(--text-primary); outline: none;">
+                                </div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                    <input type="date" style="width: 100%; padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-dark); color: var(--text-primary); outline: none;">
+                                    <button class="btn primary-btn" style="width: 100%;">نشر الواجب</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script src="theme.js"></script>
+</body>
+</html>
+

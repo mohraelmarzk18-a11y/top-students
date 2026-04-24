@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المستخدمين - منصة المتفوقين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h2>المتفوقين</h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="admin_dashboard.html">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>الرئيسية (الإحصائيات)</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="admin_users.html">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>إضافة وحذف المستخدمين</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin_permissions.html">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>إدارة الصلاحيات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin_reports.html">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span>التقارير الشاملة</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin_settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>إعدادات النظام</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="ابحث في إعدادات النظام، أو ابحث عن مستخدم...">
+                </div>
+                <div class="user-profile">
+                    <div class="theme-toggle" onclick="toggleTheme()" style="cursor: pointer; font-size: 20px; color: var(--text-secondary); transition: 0.3s;" onmouseover="this.style.color='var(--gold-accent)'" onmouseout="this.style.color='var(--text-secondary)'">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </div>
+                    <div class="notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">9+</span>
+                    </div>
+                    <div class="profile-info">
+                        <img src="https://ui-avatars.com/api/?name=المدير+العام&background=ef4444&color=fff" alt="Admin Avatar" class="avatar">
+                        <div class="user-details">
+                            <h4>المدير العام</h4>
+                            <p>أدمن النظام</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="welcome-banner" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.8), rgba(2, 132, 199, 0.9)); margin-bottom: 30px;">
+                    <div class="banner-text">
+                        <h1>إضافة وإدارة المستخدمين</h1>
+                        <p>يمكنك إضافة معلمين وطلاب جدد، أو تعديل بياناتهم، أو إيقاف حساباتهم.</p>
+                    </div>
+                    <div class="banner-image">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-plus-circle" style="color: #0ea5e9;"></i> إضافة مستخدم جديد</h3>
+                        </div>
+                        <div class="item-card" style="padding: 25px;">
+                            <form style="display: grid; gap: 20px;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                    <div>
+                                        <label style="display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px;">الاسم الكامل</label>
+                                        <input type="text" placeholder="الاسم الرباعي" style="width: 100%; padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-dark); color: var(--text-primary); outline: none;">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px;">نوع المستخدم</label>
+                                        <select style="width: 100%; padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-dark); color: var(--text-primary); outline: none;">
+                                            <option>طالب</option>
+                                            <option>معلم</option>
+                                            <option>أدمن (مدير)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                    <div>
+                                        <label style="display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px;">البريد الإلكتروني</label>
+                                        <input type="email" placeholder="example@email.com" style="width: 100%; padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-dark); color: var(--text-primary); outline: none;">
+                                    </div>
+                                    <div>
+                                        <label style="display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px;">كلمة المرور المؤقتة</label>
+                                        <input type="text" value="123456" style="width: 100%; padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-dark); color: var(--text-primary); outline: none;">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn primary-btn" style="width: fit-content; background: #0ea5e9;">إضافة المستخدم</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="section-container" style="margin-top: 30px;">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-users" style="color: var(--secondary-color);"></i> قائمة المستخدمين</h3>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" placeholder="بحث بالاسم أو البريد..." style="padding: 5px 15px; border-radius: 20px; border: 1px solid var(--border-color); background: var(--surface-dark); color: var(--text-primary); outline: none;">
+                            </div>
+                        </div>
+                        <div style="overflow-x: auto; background: rgba(30, 41, 59, 0.5); border-radius: 12px; border: 1px solid var(--border-color);">
+                            <table style="width: 100%; border-collapse: collapse; text-align: right;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.05);">
+                                        <th style="padding: 15px;">الاسم</th>
+                                        <th style="padding: 15px;">البريد الإلكتروني</th>
+                                        <th style="padding: 15px;">الدور</th>
+                                        <th style="padding: 15px;">الحالة</th>
+                                        <th style="padding: 15px; text-align: center;">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <td style="padding: 15px; display: flex; align-items: center; gap: 10px;">
+                                            <img src="https://ui-avatars.com/api/?name=أحمد+علي&background=10b981&color=fff" style="width: 30px; border-radius: 50%;">
+                                            أحمد علي
+                                        </td>
+                                        <td style="padding: 15px; color: var(--text-secondary);">ahmed@student.com</td>
+                                        <td style="padding: 15px;"><span class="badge-tag" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">طالب</span></td>
+                                        <td style="padding: 15px;"><span class="badge-tag badge-success">نشط</span></td>
+                                        <td style="padding: 15px; text-align: center; display: flex; gap: 10px; justify-content: center;">
+                                            <button style="background: transparent; border: 1px solid var(--text-secondary); color: var(--text-primary); border-radius: 5px; padding: 5px 10px;"><i class="fa-solid fa-pen"></i></button>
+                                            <button style="background: transparent; border: 1px solid var(--danger); color: var(--danger); border-radius: 5px; padding: 5px 10px;"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <td style="padding: 15px; display: flex; align-items: center; gap: 10px;">
+                                            <img src="https://ui-avatars.com/api/?name=أستاذ+محمود&background=f59e0b&color=fff" style="width: 30px; border-radius: 50%;">
+                                            أستاذ محمود
+                                        </td>
+                                        <td style="padding: 15px; color: var(--text-secondary);">mahmoud@teacher.com</td>
+                                        <td style="padding: 15px;"><span class="badge-tag" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">معلم</span></td>
+                                        <td style="padding: 15px;"><span class="badge-tag badge-success">نشط</span></td>
+                                        <td style="padding: 15px; text-align: center; display: flex; gap: 10px; justify-content: center;">
+                                            <button style="background: transparent; border: 1px solid var(--text-secondary); color: var(--text-primary); border-radius: 5px; padding: 5px 10px;"><i class="fa-solid fa-pen"></i></button>
+                                            <button style="background: transparent; border: 1px solid var(--danger); color: var(--danger); border-radius: 5px; padding: 5px 10px;"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script src="theme.js"></script>
+</body>
+</html>
+

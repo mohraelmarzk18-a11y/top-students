@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التواصل مع المعلمين - منصة المتفوقين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h2>المتفوقين</h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="student_dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student_lessons.html">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                        <span>الدروس</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student_assignments.html">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>الواجبات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student_exams.html">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span>الامتحانات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student_discussions.html">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>المناقشات والمنتديات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student_research.html">
+                        <i class="fa-solid fa-upload"></i>
+                        <span>إرسال الأبحاث</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="student_teachers.html">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>التواصل مع المعلمين</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="ابحث عن درس، واجب...">
+                </div>
+                <div class="user-profile">
+                    <div class="theme-toggle" onclick="toggleTheme()" style="cursor: pointer; font-size: 20px; color: var(--text-secondary); transition: 0.3s;" onmouseover="this.style.color='var(--gold-accent)'" onmouseout="this.style.color='var(--text-secondary)'">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </div>
+                    <div class="notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="profile-info">
+                        <img src="https://ui-avatars.com/api/?name=طالب+متفوق&background=4f46e5&color=fff" alt="User Avatar" class="avatar">
+                        <div class="user-details">
+                            <h4>طالب متفوق</h4>
+                            <p>الصف الأول الثانوي</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="welcome-banner" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.8), rgba(2, 132, 199, 0.9)); margin-bottom: 30px;">
+                    <div class="banner-text">
+                        <h1>التواصل مع المعلمين</h1>
+                        <p>تواصل مع معلميك بشكل مباشر للاستفسار عن الدروس أو طلب مساعدة إضافية.</p>
+                    </div>
+                    <div class="banner-image">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-user-tie" style="color: #0ea5e9;"></i> معلمي المواد</h3>
+                        </div>
+                        <div class="cards-grid">
+                            <!-- Teacher Card 1 -->
+                            <div class="item-card" style="text-align: center;">
+                                <img src="https://ui-avatars.com/api/?name=أحمد+محمود&background=0ea5e9&color=fff" alt="Teacher" style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 15px auto; display: block; border: 3px solid rgba(14, 165, 233, 0.2);">
+                                <h4>أ. أحمد محمود</h4>
+                                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 20px;">معلم الفيزياء</p>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn-small primary" style="flex: 1;"><i class="fa-solid fa-message"></i> مراسلة</button>
+                                </div>
+                            </div>
+
+                            <!-- Teacher Card 2 -->
+                            <div class="item-card" style="text-align: center;">
+                                <img src="https://ui-avatars.com/api/?name=هند+سالم&background=10b981&color=fff" alt="Teacher" style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 15px auto; display: block; border: 3px solid rgba(16, 185, 129, 0.2);">
+                                <h4>أ. هند سالم</h4>
+                                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 20px;">معلمة الرياضيات</p>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn-small primary" style="flex: 1;"><i class="fa-solid fa-message"></i> مراسلة</button>
+                                </div>
+                            </div>
+
+                            <!-- Teacher Card 3 -->
+                            <div class="item-card" style="text-align: center;">
+                                <img src="https://ui-avatars.com/api/?name=محمود+علي&background=f59e0b&color=fff" alt="Teacher" style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 15px auto; display: block; border: 3px solid rgba(245, 158, 11, 0.2);">
+                                <h4>أ. محمود علي</h4>
+                                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 20px;">معلم اللغة العربية</p>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn-small primary" style="flex: 1;"><i class="fa-solid fa-message"></i> مراسلة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script src="theme.js"></script>
+</body>
+</html>
+

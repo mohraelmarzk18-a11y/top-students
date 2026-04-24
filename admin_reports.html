@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقارير الشاملة - منصة المتفوقين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h2>المتفوقين</h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="admin_dashboard.html">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>الرئيسية (الإحصائيات)</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin_users.html">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>إضافة وحذف المستخدمين</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin_permissions.html">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>إدارة الصلاحيات</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="admin_reports.html">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span>التقارير الشاملة</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin_settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>إعدادات النظام</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="ابحث في إعدادات النظام، أو ابحث عن مستخدم...">
+                </div>
+                <div class="user-profile">
+                    <div class="theme-toggle" onclick="toggleTheme()" style="cursor: pointer; font-size: 20px; color: var(--text-secondary); transition: 0.3s;" onmouseover="this.style.color='var(--gold-accent)'" onmouseout="this.style.color='var(--text-secondary)'">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </div>
+                    <div class="notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">9+</span>
+                    </div>
+                    <div class="profile-info">
+                        <img src="https://ui-avatars.com/api/?name=المدير+العام&background=ef4444&color=fff" alt="Admin Avatar" class="avatar">
+                        <div class="user-details">
+                            <h4>المدير العام</h4>
+                            <p>أدمن النظام</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="welcome-banner" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.8), rgba(5, 150, 105, 0.9)); margin-bottom: 30px;">
+                    <div class="banner-text">
+                        <h1>التقارير الشاملة والإحصائيات</h1>
+                        <p>استخرج تقارير مفصلة عن أداء الطلاب، نشاط المعلمين، وسير العملية التعليمية في المنصة.</p>
+                    </div>
+                    <div class="banner-image">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-chart-line" style="color: var(--secondary-color);"></i> تقارير النظام المتاحة</h3>
+                        </div>
+                        <div class="cards-grid">
+                            <!-- Report Card 1 -->
+                            <div class="item-card" style="text-align: center;">
+                                <i class="fa-solid fa-user-graduate" style="font-size: 40px; color: #0ea5e9; margin-bottom: 15px;"></i>
+                                <h4>تقرير أداء الطلاب</h4>
+                                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 20px;">احصائيات حول درجات الطلاب، نسب النجاح، والحضور.</p>
+                                <button class="btn-small primary" style="width: 100%;"><i class="fa-solid fa-download"></i> استخراج التقرير (PDF)</button>
+                            </div>
+
+                            <!-- Report Card 2 -->
+                            <div class="item-card" style="text-align: center;">
+                                <i class="fa-solid fa-chalkboard-user" style="font-size: 40px; color: var(--gold-accent); margin-bottom: 15px;"></i>
+                                <h4>تقرير تفاعل المعلمين</h4>
+                                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 20px;">عدد الدروس المرفوعة، سرعة تصحيح الواجبات، التفاعل.</p>
+                                <button class="btn-small primary" style="width: 100%;"><i class="fa-solid fa-download"></i> استخراج التقرير (Excel)</button>
+                            </div>
+
+                            <!-- Report Card 3 -->
+                            <div class="item-card" style="text-align: center;">
+                                <i class="fa-solid fa-server" style="font-size: 40px; color: var(--danger); margin-bottom: 15px;"></i>
+                                <h4>تقرير استخدام النظام</h4>
+                                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 20px;">أوقات الذروة، المساحة التخزينية المستخدمة، وأداء السيرفر.</p>
+                                <button class="btn-small primary" style="width: 100%;"><i class="fa-solid fa-eye"></i> عرض التقرير الآن</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script src="theme.js"></script>
+</body>
+</html>
+

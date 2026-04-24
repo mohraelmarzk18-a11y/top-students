@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المتفوقين - تسجيل الدخول</title>
+    <meta name="description" content="منصة المتفوقين التعليمية - بوابة الدخول والتسجيل للطلاب والمعلمين والإدارة.">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="theme-toggle-fixed" onclick="toggleTheme()" style="position: fixed; top: 20px; left: 20px; font-size: 24px; color: var(--text-primary); cursor: pointer; z-index: 1000; background: var(--surface-color); padding: 10px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: 0.3s;" onmouseover="this.style.color='var(--gold-accent)'" onmouseout="this.style.color='var(--text-primary)'">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+    </div>
+
+
+    <div class="container right-panel-active" id="container">
+        <!-- Form Container for Registration -->
+        <div class="form-container sign-up-container">
+            <form action="#">
+                <div class="logo">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h2>المتفوقين</h2>
+                </div>
+                <h1>إنشاء حساب جديد</h1>
+                <p class="subtitle">اختر صلاحيتك للبدء</p>
+                
+                <div class="role-selector">
+                    <label class="role-card">
+                        <input type="radio" name="role" value="student" checked>
+                        <div class="card-content">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            <span>طالب</span>
+                        </div>
+                    </label>
+                    <label class="role-card">
+                        <input type="radio" name="role" value="teacher">
+                        <div class="card-content">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            <span>معلم</span>
+                        </div>
+                    </label>
+                    <label class="role-card">
+                        <input type="radio" name="role" value="admin">
+                        <div class="card-content">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span>أدمن</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" placeholder="الاسم الكامل" required />
+                </div>
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="text" placeholder="البريد الإلكتروني" required />
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="كلمة المرور" required />
+                </div>
+                <button type="submit" class="btn primary-btn">إنشاء حساب</button>
+                <div style="margin-top: 20px;">
+                    <span style="color: var(--text-secondary); font-size: 14px;">لديك حساب بالفعل؟ </span>
+                    <a href="index.html" style="color: var(--primary-color); font-weight: bold; margin: 0; display: inline-block;">تسجيل الدخول</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Form Container for Login -->
+        <div class="form-container sign-in-container">
+            <form action="#">
+                <div class="logo">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h2>المتفوقين</h2>
+                </div>
+                <h1>مرحباً بعودتك</h1>
+                <p class="subtitle">قم بتسجيل الدخول للمتابعة</p>
+                
+                <div class="role-selector">
+                    <label class="role-card">
+                        <input type="radio" name="login_role" value="student" checked>
+                        <div class="card-content">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            <span>طالب</span>
+                        </div>
+                    </label>
+                    <label class="role-card">
+                        <input type="radio" name="login_role" value="teacher">
+                        <div class="card-content">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            <span>معلم</span>
+                        </div>
+                    </label>
+                    <label class="role-card">
+                        <input type="radio" name="login_role" value="admin">
+                        <div class="card-content">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span>أدمن</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="text" placeholder="البريد الإلكتروني" required />
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="كلمة المرور" required />
+                </div>
+                <a href="#" class="forgot-password">هل نسيت كلمة المرور؟</a>
+                <button type="submit" class="btn primary-btn">تسجيل الدخول</button>
+                <div style="margin-top: 20px;">
+                    <span style="color: var(--text-secondary); font-size: 14px;">ليس لديك حساب؟ </span>
+                    <a href="register.html" style="color: var(--primary-color); font-weight: bold; margin: 0; display: inline-block;">إنشاء حساب جديد</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Overlay Container for Animation -->
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1>مرحباً بك مجدداً!</h1>
+                    <p>للبقاء على اتصال معنا، يرجى تسجيل الدخول بمعلوماتك الشخصية</p>
+                    <button class="btn ghost-btn" id="signIn">تسجيل الدخول</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h1>مرحباً بك في منصة المتفوقين!</h1>
+                    <p>أدخل بياناتك الشخصية وابدأ رحلة التفوق معنا اليوم</p>
+                    <button class="btn ghost-btn" id="signUp">إنشاء حساب</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>
+

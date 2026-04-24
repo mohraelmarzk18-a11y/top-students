@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحانات - منصة المتفوقين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h2>المتفوقين</h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="student_dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student_lessons.html">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                        <span>الدروس</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student_assignments.html">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>الواجبات</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="student_exams.html">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span>الامتحانات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student_discussions.html">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>المناقشات والمنتديات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student_research.html">
+                        <i class="fa-solid fa-upload"></i>
+                        <span>إرسال الأبحاث</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student_teachers.html">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>التواصل مع المعلمين</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="ابحث عن درس، واجب...">
+                </div>
+                <div class="user-profile">
+                    <div class="theme-toggle" onclick="toggleTheme()" style="cursor: pointer; font-size: 20px; color: var(--text-secondary); transition: 0.3s;" onmouseover="this.style.color='var(--gold-accent)'" onmouseout="this.style.color='var(--text-secondary)'">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </div>
+                    <div class="notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="profile-info">
+                        <img src="https://ui-avatars.com/api/?name=طالب+متفوق&background=4f46e5&color=fff" alt="User Avatar" class="avatar">
+                        <div class="user-details">
+                            <h4>طالب متفوق</h4>
+                            <p>الصف الأول الثانوي</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="welcome-banner" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.8), rgba(185, 28, 28, 0.9)); margin-bottom: 30px;">
+                    <div class="banner-text">
+                        <h1>الامتحانات والاختبارات</h1>
+                        <p>استعد جيداً لامتحاناتك القادمة، وراجع نتائج اختباراتك السابقة.</p>
+                    </div>
+                    <div class="banner-image">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-clock" style="color: var(--danger);"></i> امتحانات قادمة</h3>
+                        </div>
+                        <div class="cards-grid">
+                            <!-- Exam Card 1 -->
+                            <div class="item-card" style="border-left: 3px solid var(--danger);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <h4>اختبار منتصف الفصل (فيزياء)</h4>
+                                    <span class="badge-tag badge-danger">غداً</span>
+                                </div>
+                                <p>يغطي الوحدة الأولى والثانية بالكامل</p>
+                                <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 15px; color: var(--text-secondary); font-size: 12px;">
+                                    <i class="fa-regular fa-clock"></i>
+                                    <span>المدة: 60 دقيقة | الأسئلة: 20</span>
+                                </div>
+                                <button class="btn-small accent" style="width: 100%;">مراجعة المادة</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-container" style="margin-top: 30px;">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-chart-line" style="color: var(--secondary-color);"></i> نتائج الامتحانات السابقة</h3>
+                        </div>
+                        <div class="cards-grid">
+                            <!-- Result Card -->
+                            <div class="item-card" style="border-left: 3px solid var(--secondary-color);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <h4>اختبار الشهر الأول (رياضيات)</h4>
+                                    <span style="font-weight: 800; color: var(--secondary-color); font-size: 18px;">95%</span>
+                                </div>
+                                <p>تم التصحيح بواسطة أ. هند</p>
+                                <div style="width: 100%; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden; margin-bottom: 15px;">
+                                    <div style="width: 95%; height: 100%; background: var(--secondary-color);"></div>
+                                </div>
+                                <button class="btn-small" style="width: 100%; background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary);">عرض الإجابات النموذجية</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script src="theme.js"></script>
+</body>
+</html>
+

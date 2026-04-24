@@ -3,205 +3,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>النظام المتكامل للمتفوقين</title>
-    <style>
-        :root {
-            --gold: #b8860b;
-            --light-gold: #fcf4d9;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-        h1 { color: var(--gold); text-shadow: 1px 1px 2px #fff; margin-bottom: 30px; }
-
-        /* نموذج الإضافة */
-        .admin-panel {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            margin-bottom: 40px;
-            width: 100%;
-            max-width: 450px;
-            text-align: center;
-        }
-        .admin-panel h3 { margin-top: 0; color: #333; }
-        input {
-            width: 90%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 2px solid #eee;
-            border-radius: 10px;
-            outline: none;
-            transition: 0.3s;
-        }
-        input:focus { border-color: var(--gold); }
-        button#addBtn {
-            width: 95%;
-            padding: 12px;
-            background: var(--gold);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-        button#addBtn:hover { background: #8b6508; transform: scale(1.02); }
-
-        /* حاوية البطاقات */
-        #studentsList {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            width: 100%;
-            max-width: 1000px;
-        }
-
-        /* تصميم كارت الطالب */
-        .student-card {
-            background: white;
-            border-radius: 15px;
-            padding: 20px;
-            text-align: center;
-            position: relative;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            border: 1px solid rgba(184, 134, 11, 0.2);
-            transition: 0.3s;
-            animation: fadeIn 0.5s ease-in;
-        }
-        .student-card:hover { transform: translateY(-10px); box-shadow: 0 12px 20px rgba(0,0,0,0.15); }
-        .badge { font-size: 50px; margin-bottom: 10px; }
-        .name { font-size: 24px; font-weight: bold; color: #2c3e50; margin: 5px 0; }
-        .grade-box {
-            background: var(--light-gold);
-            color: var(--gold);
-            padding: 8px 15px;
-            border-radius: 20px;
-            display: inline-block;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-        
-        /* زر الحذف */
-        .delete-btn {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: #ff7675;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            cursor: pointer;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0.6;
-            transition: 0.3s;
-        }
-        .delete-btn:hover { opacity: 1; background: #d63031; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+    <title>منصة المتفوقين - تسجيل الدخول</title>
+    <meta name="description" content="منصة المتفوقين التعليمية - بوابة الدخول والتسجيل للطلاب والمعلمين والإدارة.">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <h1>🏆 لوحة شرف المتفوقين النهائية 🏆</h1>
-
-    <div class="admin-panel">
-        <h3>إضافة بيانات طالب جديد</h3>
-        <input type="text" id="nameInput" placeholder="اسم الطالب بالكامل">
-        <input type="number" id="gradeInput" placeholder="الدرجة المئوية (مثلاً: 100)">
-        <button id="addBtn">إضافة للوحة الشرف</button>
+    <div class="theme-toggle-fixed" onclick="toggleTheme()" style="position: fixed; top: 20px; left: 20px; font-size: 24px; color: var(--text-primary); cursor: pointer; z-index: 1000; background: var(--surface-color); padding: 10px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: 0.3s;" onmouseover="this.style.color='var(--gold-accent)'" onmouseout="this.style.color='var(--text-primary)'">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
     </div>
 
-    <div id="studentsList">
+
+    <div class="container" id="container">
+        <!-- Form Container for Registration -->
+        <div class="form-container sign-up-container">
+            <form action="#">
+                <div class="logo">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h2>المتفوقين</h2>
+                </div>
+                <h1>إنشاء حساب جديد</h1>
+                <p class="subtitle">اختر صلاحيتك للبدء</p>
+                
+                <div class="role-selector">
+                    <label class="role-card">
+                        <input type="radio" name="role" value="student" checked>
+                        <div class="card-content">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            <span>طالب</span>
+                        </div>
+                    </label>
+                    <label class="role-card">
+                        <input type="radio" name="role" value="teacher">
+                        <div class="card-content">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            <span>معلم</span>
+                        </div>
+                    </label>
+                    <label class="role-card">
+                        <input type="radio" name="role" value="admin">
+                        <div class="card-content">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span>أدمن</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" placeholder="الاسم الكامل" required />
+                </div>
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="text" placeholder="البريد الإلكتروني" required />
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="كلمة المرور" required />
+                </div>
+                <button type="submit" class="btn primary-btn">إنشاء حساب</button>
+                <div style="margin-top: 20px;">
+                    <span style="color: var(--text-secondary); font-size: 14px;">لديك حساب بالفعل؟ </span>
+                    <a href="index.html" style="color: var(--primary-color); font-weight: bold; margin: 0; display: inline-block;">تسجيل الدخول</a>
+                </div>
+            </form>
         </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-        import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+        <!-- Form Container for Login -->
+        <div class="form-container sign-in-container">
+            <form action="#">
+                <div class="logo">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h2>المتفوقين</h2>
+                </div>
+                <h1>مرحباً بعودتك</h1>
+                <p class="subtitle">قم بتسجيل الدخول للمتابعة</p>
+                
+                <div class="role-selector">
+                    <label class="role-card">
+                        <input type="radio" name="login_role" value="student" checked>
+                        <div class="card-content">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            <span>طالب</span>
+                        </div>
+                    </label>
+                    <label class="role-card">
+                        <input type="radio" name="login_role" value="teacher">
+                        <div class="card-content">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            <span>معلم</span>
+                        </div>
+                    </label>
+                    <label class="role-card">
+                        <input type="radio" name="login_role" value="admin">
+                        <div class="card-content">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span>أدمن</span>
+                        </div>
+                    </label>
+                </div>
 
-        // إعدادات Firebase الخاصة بكِ
-        const firebaseConfig = {
-            apiKey: "AIzaSyB-ova58VLThp18fibQr8v16-y1VAg7Y9s",
-            authDomain: "top-students-hub.firebaseapp.com",
-            projectId: "top-students-hub",
-            storageBucket: "top-students-hub.firebasestorage.app",
-            messagingSenderId: "916573922583",
-            appId: "1:916573922583:web:f37cebd2b480ac2fcd4352",
-            measurementId: "G-ZNRBN7MLY4"
-        };
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="text" placeholder="البريد الإلكتروني" required />
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="كلمة المرور" required />
+                </div>
+                <a href="#" class="forgot-password">هل نسيت كلمة المرور؟</a>
+                <button type="submit" class="btn primary-btn">تسجيل الدخول</button>
+                <div style="margin-top: 20px;">
+                    <span style="color: var(--text-secondary); font-size: 14px;">ليس لديك حساب؟ </span>
+                    <a href="register.html" style="color: var(--primary-color); font-weight: bold; margin: 0; display: inline-block;">إنشاء حساب جديد</a>
+                </div>
+            </form>
+        </div>
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const studentsCol = collection(db, "students");
+        <!-- Overlay Container for Animation -->
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1>مرحباً بك مجدداً!</h1>
+                    <p>للبقاء على اتصال معنا، يرجى تسجيل الدخول بمعلوماتك الشخصية</p>
+                    <button class="btn ghost-btn" id="signIn">تسجيل الدخول</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h1>مرحباً بك في منصة المتفوقين!</h1>
+                    <p>أدخل بياناتك الشخصية وابدأ رحلة التفوق معنا اليوم</p>
+                    <button class="btn ghost-btn" id="signUp">إنشاء حساب</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        // 1. إضافة طالب جديد
-        document.getElementById('addBtn').onclick = async () => {
-            const name = document.getElementById('nameInput').value;
-            const grade = document.getElementById('gradeInput').value;
-
-            if (name && grade) {
-                try {
-                    await addDoc(studentsCol, {
-                        name: name,
-                        grade: Number(grade),
-                        timestamp: Date.now()
-                    });
-                    document.getElementById('nameInput').value = "";
-                    document.getElementById('gradeInput').value = "";
-                } catch (e) { alert("خطأ في الإضافة: " + e.message); }
-            } else {
-                alert("يرجى إدخال البيانات كاملة");
-            }
-        };
-
-        // 2. وظيفة الحذف
-        window.deleteStudent = async (id) => {
-            if(confirm("هل أنتِ متأكدة من رغبتك في حذف هذا الطالب؟")) {
-                await deleteDoc(doc(db, "students", id));
-            }
-        };
-
-        // 3. عرض الأسماء مرتبة حسب الدرجة (الأعلى أولاً)
-        const q = query(studentsCol, orderBy("grade", "desc"));
-        
-        onSnapshot(q, (snapshot) => {
-            const list = document.getElementById('studentsList');
-            if (snapshot.empty) {
-                list.innerHTML = "<p>لا يوجد طلاب حالياً في لوحة الشرف</p>";
-                return;
-            }
-            
-            list.innerHTML = ""; 
-            snapshot.forEach((doc) => {
-                const data = doc.data();
-                const id = doc.id;
-                list.innerHTML += `
-                    <div class="student-card">
-                        <button class="delete-btn" onclick="deleteStudent('${id}')">✖</button>
-                        <div class="badge">🥇</div>
-                        <div class="name">${data.name}</div>
-                        <div class="grade-box">الدرجة: ${data.grade}%</div>
-                    </div>
-                `;
-            });
-        });
-    </script>
+    <script src="script.js"></script>
+<script src="theme.js"></script>
 </body>
 </html>
+

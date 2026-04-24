@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المناقشات - منصة المتفوقين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h2>المتفوقين</h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="teacher_dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_lessons.html">
+                        <i class="fa-solid fa-book-medical"></i>
+                        <span>إدارة الدروس</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_assignments.html">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>متابعة وتصحيح الواجبات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_exams.html">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                        <span>إعداد الامتحانات</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="teacher_discussions.html">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                        <span>إدارة المناقشات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_research.html">
+                        <i class="fa-solid fa-microscope"></i>
+                        <span>تقييم الأبحاث</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="teacher_students.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span>التواصل مع الطلاب</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="ابحث عن طالب، درس، أو بحث...">
+                </div>
+                <div class="user-profile">
+                    <div class="theme-toggle" onclick="toggleTheme()" style="cursor: pointer; font-size: 20px; color: var(--text-secondary); transition: 0.3s;" onmouseover="this.style.color='var(--gold-accent)'" onmouseout="this.style.color='var(--text-secondary)'">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </div>
+                    <div class="notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">5</span>
+                    </div>
+                    <div class="profile-info">
+                        <img src="https://ui-avatars.com/api/?name=أستاذ+خبير&background=10b981&color=fff" alt="Teacher Avatar" class="avatar">
+                        <div class="user-details">
+                            <h4>أستاذ / خبير</h4>
+                            <p>مدرس رياضيات</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="welcome-banner" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(29, 78, 216, 0.9)); margin-bottom: 30px;">
+                    <div class="banner-text">
+                        <h1>إدارة المناقشات والمنتديات</h1>
+                        <p>تواصل مع طلابك، أجب عن استفساراتهم، واطرح مواضيع للنقاش لتعزيز الفهم.</p>
+                        <button class="btn action-btn" style="background: #ffffff; color: var(--primary-color);">طرح موضوع جديد</button>
+                    </div>
+                    <div class="banner-image">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-comment-dots" style="color: var(--gold-accent);"></i> استفسارات الطلاب (تحتاج لرد)</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <!-- Discussion Item -->
+                            <div class="item-card" style="display: flex; gap: 20px; align-items: flex-start; border-right: 4px solid var(--danger);">
+                                <img src="https://ui-avatars.com/api/?name=عمر+محمد&background=3b82f6&color=fff" alt="Student" style="width: 50px; height: 50px; border-radius: 50%;">
+                                <div style="flex-grow: 1;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                        <h4 style="color: var(--primary-light); margin: 0;">سؤال بخصوص قانون الجاذبية</h4>
+                                        <span class="badge-tag badge-danger">لم يتم الرد</span>
+                                    </div>
+                                    <p style="margin-bottom: 10px; font-size: 13px; color: var(--text-secondary);">الطالب: عمر محمد | الصف الأول الثانوي</p>
+                                    <p style="font-size: 14px; line-height: 1.6; background: rgba(255, 255, 255, 0.05); padding: 10px; border-radius: 8px;">يا أستاذ، هل يمكن تطبيق هذا القانون على الأجسام في الفضاء الخارجي بنفس الطريقة؟ أرجو التوضيح.</p>
+                                    <div style="margin-top: 15px;">
+                                        <button class="btn-small primary"><i class="fa-solid fa-reply"></i> الرد على الطالب</button>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary);"><i class="fa-solid fa-trash"></i> حذف</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script src="theme.js"></script>
+</body>
+</html>
+
