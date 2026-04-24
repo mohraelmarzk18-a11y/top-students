@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النظام المتكامل للمتفوقين</title>
+    <style>
+        :root {
+            --gold: #b8860b;
+            --light-gold: #fcf4d9;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        h1 { color: var(--gold); text-shadow: 1px 1px 2px #fff; margin-bottom: 30px; }
+
+        /* نموذج الإضافة */
+        .admin-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        .admin-panel h3 { margin-top: 0; color: #333; }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--gold); }
+        button#addBtn {
+            width: 95%;
+            padding: 12px;
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button#addBtn:hover { background: #8b6508; transform: scale(1.02); }
+
+        /* حاوية البطاقات */
+        #studentsList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        /* تصميم كارت الطالب */
+        .student-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid rgba(184, 134, 11, 0.2);
+            transition: 0.3s;
+            animation: fadeIn 0.5s ease-in;
+        }
+        .student-card:hover { transform: translateY(-10px); box-shadow: 0 12px 20px rgba(0,0,0,0.15); }
+        .badge { font-size: 50px; margin-bottom: 10px; }
+        .name { font-size: 24px; font-weight: bold; color: #2c3e50; margin: 5px 0; }
+        .grade-box {
+            background: var(--light-gold);
+            color: var(--gold);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* زر الحذف */
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ff7675;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+        .delete-btn:hover { opacity: 1; background: #d63031; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏆 لوحة شرف المتفوقين النهائية 🏆</h1>
+
+    <div class="admin-panel">
+        <h3>إضافة بيانات طالب جديد</h3>
+        <input type="text" id="nameInput" placeholder="اسم الطالب بالكامل">
+        <input type="number" id="gradeInput" placeholder="الدرجة المئوية (مثلاً: 100)">
+        <button id="addBtn">إضافة للوحة الشرف</button>
+    </div>
+
+    <div id="studentsList">
+        </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+
+        // إعدادات Firebase الخاصة بكِ
+        const firebaseConfig = {
+            apiKey: "AIzaSyB-ova58VLThp18fibQr8v16-y1VAg7Y9s",
+            authDomain: "top-students-hub.firebaseapp.com",
+            projectId: "top-students-hub",
+            storageBucket: "top-students-hub.firebasestorage.app",
+            messagingSenderId: "916573922583",
+            appId: "1:916573922583:web:f37cebd2b480ac2fcd4352",
+            measurementId: "G-ZNRBN7MLY4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const studentsCol = collection(db, "students");
+
+        // 1. إضافة طالب جديد
+        document.getElementById('addBtn').onclick = async () => {
+            const name = document.getElementById('nameInput').value;
+            const grade = document.getElementById('gradeInput').value;
+
+            if (name && grade) {
+                try {
+                    await addDoc(studentsCol, {
+                        name: name,
+                        grade: Number(grade),
+                        timestamp: Date.now()
+                    });
+                    document.getElementById('nameInput').value = "";
+                    document.getElementById('gradeInput').value = "";
+                } catch (e) { alert("خطأ في الإضافة: " + e.message); }
+            } else {
+                alert("يرجى إدخال البيانات كاملة");
+            }
+        };
+
+        // 2. وظيفة الحذف
+        window.deleteStudent = async (id) => {
+            if(confirm("هل أنتِ متأكدة من رغبتك في حذف هذا الطالب؟")) {
+                await deleteDoc(doc(db, "students", id));
+            }
+        };
+
+        // 3. عرض الأسماء مرتبة حسب الدرجة (الأعلى أولاً)
+        const q = query(studentsCol, orderBy("grade", "desc"));
+        
+        onSnapshot(q, (snapshot) => {
+            const list = document.getElementById('studentsList');
+            if (snapshot.empty) {
+                list.innerHTML = "<p>لا يوجد طلاب حالياً في لوحة الشرف</p>";
+                return;
+            }
+            
+            list.innerHTML = ""; 
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                const id = doc.id;
+                list.innerHTML += `
+                    <div class="student-card">
+                        <button class="delete-btn" onclick="deleteStudent('${id}')">✖</button>
+                        <div class="badge">🥇</div>
+                        <div class="name">${data.name}</div>
+                        <div class="grade-box">الدرجة: ${data.grade}%</div>
+                    </div>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>
